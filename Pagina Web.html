@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depósito Perdomo | Supervisión</title>
+    <style>
+        :root {
+            --bees-yellow: #FFD200;
+            --primary-black: #000000;
+            --accent-red: #d32f2f;
+            --bg-gray: #F4F6F8;
+            --white: #ffffff;
+            --empty-blue: #0277bd;
+            --whatsapp-green: #25D366;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: var(--bg-gray); padding-bottom: 20px; }
+
+        header {
+            background: var(--primary-black);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .logo-img { height: 45px; cursor: pointer; }
+
+        .cart-icon {
+            position: relative;
+            background: var(--bees-yellow);
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        #cart-count {
+            position: absolute;
+            top: -5px; right: -5px;
+            background: var(--accent-red);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .pagina { display: none; padding: 20px; max-width: 900px; margin: auto; animation: fade 0.3s; }
+        .activa { display: block; }
+        @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+        .grid-marcas {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .marca-card {
+            background: var(--white); padding: 15px; border-radius: 12px;
+            text-align: center; border: 1px solid #ddd; cursor: pointer;
+        }
+        .marca-card img { width: 100%; height: 70px; object-fit: contain; margin-bottom: 8px; }
+        .marca-card p { font-size: 11px; font-weight: bold; text-transform: uppercase; }
+        
+        .marca-vacios { border: 2px solid var(--empty-blue); }
+        .marca-vacios p { color: var(--empty-blue); }
+
+        .producto-card {
+            background: var(--white); border-radius: 12px; padding: 15px;
+            margin-bottom: 12px; display: flex; align-items: center;
+            border: 1px solid #eee;
+        }
+        .producto-card img { width: 70px; height: 70px; object-fit: contain; margin-right: 15px; }
+        .info-prod { flex-grow: 1; }
+        .info-prod h4 { font-size: 14px; margin-bottom: 2px; }
+        .info-prod .unidad { font-size: 11px; color: #666; display: block; }
+        .info-prod .precio { color: var(--primary-black); font-weight: 800; font-size: 17px; display: block; margin-top: 5px;}
+
+        .btn-agregar {
+            background: var(--bees-yellow); border: none; padding: 10px 15px;
+            border-radius: 8px; font-weight: bold; cursor: pointer;
+        }
+
+        .btn-volver {
+            background: #eee; border: none; padding: 10px 15px;
+            border-radius: 20px; margin-bottom: 20px; cursor: pointer; font-weight: bold;
+        }
+
+        /* Sección de Ubicación en el Carrito */
+        .seccion-ubicacion {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 1px solid #ddd;
+        }
+        .seccion-ubicacion label { font-weight: bold; font-size: 14px; display: block; margin-bottom: 8px; }
+        .seccion-ubicacion input { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #ccc; 
+            border-radius: 8px; 
+            font-size: 14px;
+        }
+
+        .btn-enviar-wa {
+            background: var(--whatsapp-green); color: white; width: 100%;
+            padding: 16px; border: none; border-radius: 12px; font-weight: bold;
+            cursor: pointer; margin-top: 20px; font-size: 16px;
+        }
+
+        .carrito-item {
+            background: var(--white); padding: 15px; border-radius: 10px;
+            margin-bottom: 8px; display: flex; justify-content: space-between;
+            align-items: center; border-left: 5px solid var(--bees-yellow);
+        }
+
+        footer { text-align: center; padding: 40px; color: #999; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="https://i.ibb.co/LDPshW6s/image-0fb941.jpg" class="logo-img" onclick="irA('inicio')">
+        <div class="cart-icon" onclick="irA('carrito')">
+            🛒 <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <div id="pag-inicio" class="pagina activa">
+        <h3 style="text-align: center; margin: 20px 0;">DEPÓSITO PERDOMO</h3>
+        <div class="grid-marcas">
+            <div class="marca-card" onclick="irA('coca')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Coca-Cola_logo.svg/1200px-Coca-Cola_logo.svg.png">
+                <p>Línea Coca-Cola</p>
+            </div>
+            <div class="marca-card" onclick="irA('pepsi')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Pepsi_logo_2014.svg/1200px-Pepsi_logo_2014.svg.png">
+                <p>Pepsi / Emsula</p>
+            </div>
+            <div class="marca-card" onclick="irA('cerveceria')">
+                <img src="https://i.ibb.co/fVGhB6S/salva-vida.png">
+                <p>Cervecería</p>
+            </div>
+            <div class="marca-card" onclick="irA('otros')">
+                <img src="https://1000logos.net/wp-content/uploads/2021/04/Monster-Energy-logo.png">
+                <p>Otros</p>
+            </div>
+            <div class="marca-card marca-vacios" onclick="irA('vacios')" style="grid-column: span 2;">
+                <p style="font-size: 16px;">📦 ENVASES VACÍOS</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="pag-productos" class="pagina">
+        <button class="btn-volver" onclick="irA('inicio')">← VOLVER</button>
+        <h2 id="titulo-marca" style="margin-bottom: 20px;"></h2>
+        <div id="lista-productos"></div>
+    </div>
+
+    <div id="pag-carrito" class="pagina">
+        <button class="btn-volver" onclick="irA('inicio')">← SEGUIR COMPRANDO</button>
+        <h2>Resumen del Pedido</h2>
+        
+        <div id="items-carrito"></div>
+
+        <div id="bloque-ubicacion" style="display:none;" class="seccion-ubicacion">
+            <label for="referencia">📍 Punto de Referencia / Ubicación:</label>
+            <input type="text" id="referencia" placeholder="Ej: Casa verde frente a la escuela...">
+        </div>
+
+        <div id="total-seccion" style="display:none; margin-top:20px; border-top: 2px solid #ddd; padding-top:15px;">
+            <h3>Total: <span id="total-precio">L. 0.00</span></h3>
+            <button class="btn-enviar-wa" onclick="enviarWhatsApp()">ENVIAR PEDIDO AL WHATSAPP</button>
+        </div>
+    </div>
+
+    <footer><strong>Depósito Perdomo © 2026</strong></footer>
+
+    <script>
+        const NUMERO_WA = "50497357959"; 
+        let carrito = {};
+
+        const inventario = {
+            coca: {
+                t: "Línea Coca-Cola",
+                items: [
+                    { n: "Coca-Cola 3.0 L", p: 350, u: "Paquete de 6 unidades", img: "https://www.coca-cola.com/content/dam/onexp/gt/es/product/coca-cola-original-3l_v1.png" },
+                    { n: "Coca-Cola 1.25 Vidrio", p: 285, u: "Caja de 12 unidades", img: "https://i.ibb.co/LDPshW6s/image-0fb941.jpg" },
+                    { n: "Coca-Cola 2.0 L", p: 277, u: "Paquete de 6 unidades", img: "https://supermercadocolonial.com/wp-content/uploads/2020/06/7423600010049.jpg" },
+                    { n: "Coca-Cola 12 Onzas", p: 245, u: "Paquete de 12 unidades", img: "https://supermercadocolonial.com/wp-content/uploads/2020/06/7423600010124.jpg" },
+                    { n: "Coca-Cola 500 ML", p: 231, u: "Paquete de 12 unidades", img: "https://www.coca-cola.com/content/dam/onexp/gt/es/product/coca-cola-original-500ml_v1.png" },
+                    { n: "Coca-Cola Lata", p: 225, u: "Paquete (12 Pack)", img: "https://www.coca-cola.com/content/dam/onexp/gt/es/product/coca-cola-original-355ml-can_v1.png" },
+                    { n: "Coca-Cola Junior", p: 185, u: "Paquete de 12 unidades", img: "https://supermercadocolonial.com/wp-content/uploads/2020/06/7423600010193.jpg" },
+                    { n: "Coca-Cola 1.1 L Vidrio", p: 175, u: "Caja de 12 unidades", img: "https://jumbo.vtexassets.com/arquivos/ids/483669/Gaseosa-Coca-Cola-Original-11-L.jpg" },
+                    { n: "Coca-Cola Mini", p: 175, u: "Paquete de 12 unidades", img: "https://supermercadocolonial.com/wp-content/uploads/2020/06/7423600013064.jpg" }
+                ]
+            },
+            pepsi: {
+                t: "Pepsi / Emsula",
+                items: [
+                    { n: "Pepsi 3.0 L", p: 340, u: "Paquete de 6 unidades", img: "https://supermercadocolonial.com/wp-content/uploads/2020/06/7423600010834.jpg" },
+                    { n: "Pepsi 1.5 L", p: 285, u: "Paquete de 12 unidades", img: "https://supermercadocolonial.com/wp-content/uploads/2020/06/7423600010377.jpg" }
+                ]
+            },
+            cerveceria: {
+                t: "Cervecería Hondureña",
+                items: [
+                    { n: "Corona Extra", p: 890, u: "Caja de 24 unidades", img: "https://www.corona.com/sites/default/files/2021-03/Corona%20Extra%20Bottle.png" },
+                    { n: "Barena Botella", p: 645, u: "Caja de 24 unidades", img: "https://i.ibb.co/RkXp6p0/barena.png" },
+                    { n: "Salva Vida Botella", p: 620, u: "Caja de 24 unidades", img: "https://i.ibb.co/fVGhB6S/salva-vida.png" }
+                ]
+            },
+            otros: {
+                t: "Energizantes y Otros",
+                items: [
+                    { n: "Monster Energy", p: 680, u: "Caja de 12 latas", img: "https://1000logos.net/wp-content/uploads/2021/04/Monster-Energy-logo.png" },
+                    { n: "Fury Energy", p: 265, u: "Paquete de 12 unidades", img: "https://supermercadocolonial.com/wp-content/uploads/2020/11/7423600014023.jpg" },
+                    { n: "Powerade 600ml", p: 260, u: "Paquete de 12 unidades", img: "https://www.coca-cola.com/content/dam/onexp/gt/es/product/powerade-mountain-blast-600ml_v1.png" }
+                ]
+            },
+            vacios: {
+                t: "Gestión de Envases Vacíos",
+                items: [
+                    { n: "Envase Caguama (Caja)", p: 300, u: "Caja + 12 envases", img: "https://i.ibb.co/fVGhB6S/salva-vida.png" },
+                    { n: "Envase Salva Vida (Caja)", p: 250, u: "Caja + 24 envases", img: "https://i.ibb.co/fVGhB6S/salva-vida.png" },
+                    { n: "Envase Barena (Caja)", p: 250, u: "Caja + 24 envases", img: "https://i.ibb.co/RkXp6p0/barena.png" },
+                    { n: "Caja Envase Coca-Cola 1.25L", p: 200, u: "Caja + 12 envases", img: "https://i.ibb.co/LDPshW6s/image-0fb941.jpg" },
+                    { n: "Caja Envase Coca-Cola 1.1L", p: 180, u: "Caja + 12 envases", img: "https://jumbo.vtexassets.com/arquivos/ids/483669/Gaseosa-Coca-Cola-Original-11-L.jpg" }
+                ]
+            }
+        };
+
+        function irA(seccion) {
+            document.querySelectorAll('.pagina').forEach(p => p.classList.remove('activa'));
+            if(seccion === 'inicio') {
+                document.getElementById('pag-inicio').classList.add('activa');
+            } else if(seccion === 'carrito') {
+                renderCarrito();
+                document.getElementById('pag-carrito').classList.add('activa');
+            } else {
+                const data = inventario[seccion];
+                document.getElementById('titulo-marca').innerText = data.t;
+                const container = document.getElementById('lista-productos');
+                container.innerHTML = '';
+                const itemsOrdenados = [...data.items].sort((a, b) => b.p - a.p);
+                itemsOrdenados.forEach(item => {
+                    container.innerHTML += `
+                        <div class="producto-card">
+                            <img src="${item.img}" onerror="this.src='https://via.placeholder.com/70?text=📦'">
+                            <div class="info-prod">
+                                <h4>${item.n}</h4>
+                                <span class="unidad">${item.u}</span>
+                                <span class="precio">L. ${item.p}.00</span>
+                            </div>
+                            <button class="btn-agregar" onclick="agregarAlCarrito('${item.n}', ${item.p})">+</button>
+                        </div>`;
+                });
+                document.getElementById('pag-productos').classList.add('activa');
+            }
+            window.scrollTo(0,0);
+        }
+
+        function agregarAlCarrito(nombre, precio) {
+            carrito[nombre] = carrito[nombre] ? { ...carrito[nombre], cant: carrito[nombre].cant + 1 } : { precio, cant: 1 };
+            actualizarContador();
+        }
+
+        function actualizarContador() {
+            let total = Object.values(carrito).reduce((acc, curr) => acc + curr.cant, 0);
+            document.getElementById('cart-count').innerText = total;
+        }
+
+        function renderCarrito() {
+            const container = document.getElementById('items-carrito');
+            const seccionUbi = document.getElementById('bloque-ubicacion');
+            let totalPrecio = 0;
+            container.innerHTML = '';
+            for(let nombre in carrito) {
+                let item = carrito[nombre];
+                totalPrecio += item.precio * item.cant;
+                container.innerHTML += `<div class="carrito-item">
+                    <div><strong>${nombre}</strong><br><small>L. ${item.precio} x ${item.cant}</small></div>
+                    <div style="text-align:right"><strong>L. ${item.precio * item.cant}</strong><br><span style="color:red; cursor:pointer; font-size:12px;" onclick="eliminar('${nombre}')">Eliminar</span></div>
+                </div>`;
+            }
+            
+            if(totalPrecio > 0) {
+                document.getElementById('total-seccion').style.display = 'block';
+                seccionUbi.style.display = 'block';
+            } else {
+                document.getElementById('total-seccion').style.display = 'none';
+                seccionUbi.style.display = 'none';
+                container.innerHTML = '<p style="text-align:center; padding:20px;">No hay productos seleccionados.</p>';
+            }
+            
+            document.getElementById('total-precio').innerText = 'L. ' + totalPrecio + '.00';
+        }
+
+        function eliminar(nombre) {
+            delete carrito[nombre];
+            actualizarContador();
+            renderCarrito();
+        }
+
+        function enviarWhatsApp() {
+            const referencia = document.getElementById('referencia').value.trim();
+            
+            if(referencia === "") {
+                alert("Por favor, ingresa un punto de referencia para la ubicación.");
+                return;
+            }
+
+            let texto = "📋 *NUEVO PEDIDO - DEPÓSITO PERDOMO*\n\n";
+            texto += `📍 *REFERENCIA:* ${referencia}\n`;
+            texto += "-----------------------------------\n\n";
+            
+            let total = 0;
+            for(let prod in carrito) {
+                let sub = carrito[prod].precio * carrito[prod].cant;
+                texto += `✅ *${prod}*\n   Cant: ${carrito[prod].cant} | Sub: L. ${sub}.00\n\n`;
+                total += sub;
+            }
+            
+            texto += "-----------------------------------\n";
+            texto += `*TOTAL A COBRAR: L. ${total}.00*`;
+            
+            const url = `https://wa.me/${NUMERO_WA}?text=${encodeURIComponent(texto)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
